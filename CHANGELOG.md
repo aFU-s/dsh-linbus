@@ -2,6 +2,13 @@
 
 本项目遵循语义化版本。日期为本地时间。
 
+## 0.3.0 — 2026-12-22
+
+- 适配 DSH 0.3：在 `engines.dsh` 声明 `^0.3.0-rc.2`，DSH 0.3.0-rc.2 及后续 0.3.x 会加载本插件；
+- 保留 `ctx.tools.register()` 和 `ctx.skills.register()` 的 0.3 兼容用法（不再依赖已移除的 `register(tool, { when })` / `resolve()` / `executable()` 等旧工具 API）；
+- 新增 DSH 0.3 兼容性测试和 `CHANGELOG` 版本说明；
+- 不改变经验本 / 纺锤本的游戏流程和模块消耗。
+
 ## 0.2.1 — 2026-11-18
 
 - 包内 `limbus-farm` / `limbus-daily` 技能改为由插件自动注册，安装后无需手动复制到 `~/.dsh/skills`；

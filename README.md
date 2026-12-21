@@ -21,6 +21,7 @@
 ## 环境要求
 
 - Windows 10 / 11；
+- **DSH `^0.3.0-rc.2`**（DSH 0.3 系列；`engines.dsh` 已声明）；
 - DSH Web profile（`dsh web`）；
 - 游戏窗口化 / 无边框窗口，客户区 16:9（脚本按 1920×1080 实机标定，其他 16:9 分辨率会按比例换算）；
 - 游戏已登录，停在主界面；
@@ -37,6 +38,9 @@ https://github.com/aFU-s/dsh-linbus
 ```
 
 安装并启用 `dsh-limbus` 后**重启 DSH**。新建会话时模式选择器里会出现「边狱巴士」。
+
+> 已从旧版 DSH 升级到 0.3 的 profile：请改用 **0.3.0** 或更新版本；重启 DSH 后
+> 在 Plugins 里确认 `dsh-limbus` 为 enabled / active。0.3.0 起 `engines.dsh` 只接受 DSH 0.3.x。
 
 - 这个仓库根目录就是完整的 DSH bundle；
 - 安装时 DSH 会把它加入 profile 的 `dsh.profile.bundles`；
