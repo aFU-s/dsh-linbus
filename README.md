@@ -39,8 +39,10 @@ https://github.com/aFU-s/dsh-linbus
 
 安装并启用 `dsh-limbus` 后**重启 DSH**。新建会话时模式选择器里会出现「边狱巴士」。
 
-> 已从旧版 DSH 升级到 0.3 的 profile：请改用 **0.3.0** 或更新版本；重启 DSH 后
+> 已从旧版 DSH 升级到 0.3 的 profile：请改用 **0.3.1** 或更新版本；重启 DSH 后
 > 在 Plugins 里确认 `dsh-limbus` 为 enabled / active。0.3.0 起 `engines.dsh` 只接受 DSH 0.3.x。
+> 如果新建会话看不到「边狱巴士」，先确认版本为 0.3.1：0.3.0 在 DSH 0.3 的严格注入下会因
+> 直接访问 `ctx.skills` 而使 preset 激活失败；0.3.1 已修复。
 
 - 这个仓库根目录就是完整的 DSH bundle；
 - 安装时 DSH 会把它加入 profile 的 `dsh.profile.bundles`；

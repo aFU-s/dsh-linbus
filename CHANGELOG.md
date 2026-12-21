@@ -2,6 +2,15 @@
 
 本项目遵循语义化版本。日期为本地时间。
 
+## 0.3.1 — 2026-12-22
+
+- 修复 DSH 0.3 严格服务注入导致「边狱巴士」preset 激活失败：
+  `limbus-control (dsh-limbus): cannot get property "skills" without inject`；
+- 技能注册改用 `ctx.get('skills')` 并在技能服务稍后出现时短暂重试，不再直接读取 `ctx.skills`；
+- 根 Host 行保持 `registerSkills: false`，只有 preset 行注册 `limbus-farm` / `limbus-daily`；
+- 冒烟测试模拟 DSH 0.3 的严格 `ctx.skills` getter，确认 10 个工具与 2 个技能均能注册；
+- 运行时 roster 验证：`limbus`（边狱巴士）preset 存在且无 `broken` 诊断。
+
 ## 0.3.0 — 2026-12-22
 
 - 适配 DSH 0.3：在 `engines.dsh` 声明 `^0.3.0-rc.2`，DSH 0.3.0-rc.2 及后续 0.3.x 会加载本插件；

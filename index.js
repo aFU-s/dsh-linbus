@@ -90,40 +90,52 @@ function parsePackagedSkill(file) {
  * 不需要再手动复制到 ~/.dsh/skills。
  */
 function registerPackagedSkills(ctx) {
-  const registry = ctx && ctx.skills
-  if (!registry || typeof registry.register !== 'function') return
   let entries = []
   try {
     entries = fs.readdirSync(SKILLS_DIR, { withFileTypes: true })
   } catch {
     return
   }
-  for (const entry of entries) {
-    if (!entry.isDirectory()) continue
-    const file = path.join(SKILLS_DIR, entry.name, 'SKILL.md')
-    const parsed = parsePackagedSkill(file)
-    if (!parsed) continue
-    const registration = {
-      name: parsed.name,
-      description: parsed.description,
-      whenToUse: parsed.whenToUse || undefined,
-      content: parsed.content,
-      path: file,
-      resourceBase: { kind: 'directory', path: path.dirname(file) },
-      invocation: { modelInvocable: true, userInvocable: true },
+
+  // DSH 0.3 makes undeclared service access throw. `skills` is supplied by
+  // skill-filesystem, which can activate slightly after this plugin, so read
+  // it through ctx.get() and retry briefly instead of declaring a hard inject
+  // (the root Host row intentionally has no skills service).
+  let attempts = 0
+  const tryRegister = () => {
+    const registry = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
+    if (!registry || typeof registry.register !== 'function') {
+      if (attempts++ < 40) setTimeout(tryRegister, 50)
+      return
     }
-    try {
-      if (typeof ctx.effect === 'function') {
-        ctx.effect(() => registry.register(registration))
-      } else {
-        registry.register(registration)
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue
+      const file = path.join(SKILLS_DIR, entry.name, 'SKILL.md')
+      const parsed = parsePackagedSkill(file)
+      if (!parsed) continue
+      const registration = {
+        name: parsed.name,
+        description: parsed.description,
+        whenToUse: parsed.whenToUse || undefined,
+        content: parsed.content,
+        path: file,
+        resourceBase: { kind: 'directory', path: path.dirname(file) },
+        invocation: { modelInvocable: true, userInvocable: true },
       }
-    } catch (error) {
-      if (ctx.logger && typeof ctx.logger.warn === 'function') {
-        ctx.logger.warn({ skill: parsed.name, error: String(error) }, 'packaged skill registration failed')
+      try {
+        if (typeof ctx.effect === 'function') {
+          ctx.effect(() => registry.register(registration))
+        } else {
+          registry.register(registration)
+        }
+      } catch (error) {
+        if (ctx.logger && typeof ctx.logger.warn === 'function') {
+          ctx.logger.warn({ skill: parsed.name, error: String(error) }, 'packaged skill registration failed')
+        }
       }
     }
   }
+  tryRegister()
 }
 
 const DEFAULTS = {

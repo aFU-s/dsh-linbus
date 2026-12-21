@@ -7,7 +7,13 @@ const tools = []
 const skills = []
 const ctx = {
   tools: { register: (tool) => tools.push(tool) },
-  skills: { register: (skill) => { skills.push(skill); return () => {} } },
+  get(name) {
+    if (name === 'skills') return { register: (skill) => { skills.push(skill); return () => {} } }
+    return undefined
+  },
+  get skills() {
+    throw new Error('DSH 0.3 strict access: declare inject before reading ctx.skills')
+  },
   effect: (fn) => { fn() },
 }
 
